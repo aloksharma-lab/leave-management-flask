@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Admin Console - LeaveFlow Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Admin Leave & Team Console</h1>
+    <p class="page-subtitle">Review leave requests, lock approval decisions, and provision employee accounts.</p>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-xl-8">
+    <div class="surface-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Filter Leave Requests</h2>
+      <form id="admin-filter-form" class="row g-3 align-items-end">
+        <div class="col-sm-4">
+          <label for="filter-status" class="form-label">Status</label>
+          <select id="filter-status" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="col-sm-4">
+          <label for="filter-employee-id" class="form-label">Employee ID</label>
+          <input type="number" id="filter-employee-id" class="form-control" min="1" placeholder="All IDs">
+        </div>
+        <div class="col-sm-4">
+          <label for="filter-start-date" class="form-label">From Date</label>
+          <input type="date" id="filter-start-date" class="form-control">
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" id="apply-filters-btn" class="btn btn-primary">Apply Filters</button>
+          <button type="button" id="reset-filters-btn" class="btn btn-outline-secondary">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="surface-card p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Create User Account</h2>
+      <form id="create-user-form" novalidate>
+        <div class="mb-2">
+          <label for="new-user-name" class="form-label">Full Name</label>
+          <input type="text" id="new-user-name" class="form-control form-control-sm" placeholder="Employee Name" required>
+        </div>
+        <div class="mb-2">
+          <label for="new-user-email" class="form-label">Work Email</label>
+          <input type="email" id="new-user-email" class="form-control form-control-sm" placeholder="employee@company.local" required>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-7">
+            <label for="new-user-password" class="form-label">Password (8+ chars)</label>
+            <input type="password" id="new-user-password" class="form-control form-control-sm" minlength="8" required>
+          </div>
+          <div class="col-5">
+            <label for="new-user-role" class="form-label">Role</label>
+            <select id="new-user-role" class="form-select form-select-sm">
+              <option value="Employee">Employee</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" id="create-user-btn" class="btn btn-outline-primary btn-sm w-100">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="surface-card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h6 fw-bold mb-0">Organization Leave Requests</h2>
+    <span class="text-muted small">Decisions are final once approved or rejected</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle" id="admin-leaves-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Employee</th>
+          <th>Type</th>
+          <th>Dates</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Comment / Action</th>
+        </tr>
+      </thead>
+      <tbody id="admin-leaves-tbody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

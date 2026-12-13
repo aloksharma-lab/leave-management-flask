@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}My Leaves - LeaveFlow Portal{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">My Leave Requests</h1>
+    <p class="page-subtitle">Submit new leave requests, edit pending submissions, or track approval status.</p>
+  </div>
+  <button type="button" id="refresh-employee-leaves" class="btn btn-outline-secondary btn-sm">Refresh List</button>
+</div>
+
+<div class="row g-3 mb-4" id="summary-cards">
+  <div class="col-6 col-md-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Requests</div>
+      <div class="kpi-value text-dark" id="stat-total">0</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Pending</div>
+      <div class="kpi-value text-warning" id="stat-pending">0</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Approved</div>
+      <div class="kpi-value text-success" id="stat-approved">0</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card">
+      <div class="kpi-label">Rejected</div>
+      <div class="kpi-value text-danger" id="stat-rejected">0</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="surface-card p-4">
+      <h2 class="h6 fw-bold mb-3" id="leave-form-title">Submit Leave Request</h2>
+      <form id="leave-form" novalidate>
+        <input type="hidden" id="editing-leave-id" value="">
+        <div class="mb-3">
+          <label for="leave-type" class="form-label">Leave Type</label>
+          <select id="leave-type" name="leave_type" class="form-select" required>
+            <option value="">Select type</option>
+            <option value="Casual">Casual</option>
+            <option value="Sick">Sick</option>
+            <option value="Earned">Earned</option>
+          </select>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-sm-6">
+            <label for="start-date" class="form-label">Start Date</label>
+            <input type="date" id="start-date" name="start_date" class="form-control" required>
+          </div>
+          <div class="col-sm-6">
+            <label for="end-date" class="form-label">End Date</label>
+            <input type="date" id="end-date" name="end_date" class="form-control" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="leave-reason" class="form-label">Reason</label>
+          <textarea id="leave-reason" name="reason" rows="3" class="form-control" placeholder="Briefly describe the reason for leave" required></textarea>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" id="leave-submit-btn" class="btn btn-primary flex-grow-1">Submit Request</button>
+          <button type="button" id="cancel-edit-btn" class="btn btn-outline-secondary d-none">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="surface-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0">Leave History</h2>
+        <span class="text-muted small">Pending requests can be edited or cancelled</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle" id="employee-leaves-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Dates</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Admin Comment</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employee-leaves-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

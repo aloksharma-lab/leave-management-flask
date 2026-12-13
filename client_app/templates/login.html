@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Sign In - LeaveFlow Portal{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="row justify-content-center w-100 mx-auto">
+    <div class="col-md-6 col-lg-5">
+      <div class="surface-card p-4 p-md-5">
+        <div class="mb-4">
+          <span class="role-chip">Workspace Access</span>
+          <h1 class="h4 fw-bold mt-2 mb-1">Sign in to LeaveFlow</h1>
+          <p class="page-subtitle">Manage leave requests, approvals, and team availability.</p>
+        </div>
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label for="login-email" class="form-label">Work Email</label>
+            <input type="email" class="form-control" id="login-email" name="email" placeholder="name@company.local" required autocomplete="email">
+          </div>
+          <div class="mb-4">
+            <label for="login-password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="login-password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary w-100 py-2">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

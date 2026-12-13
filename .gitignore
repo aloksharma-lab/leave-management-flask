@@ -1,0 +1,23 @@
+# Byte-compiled / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+
+# Local SQLite databases, logs, and temporary test outputs
+*.db
+*.sqlite3
+logs/
+*.log
+pytest_output.txt
+
+# Environment & IDE artifacts
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
